@@ -7,7 +7,7 @@ import requests
 from erros import RegraDeNegocioError, ServicoIndisponivelError
 
 # Usamos 127.0.0.1 e não "localhost" (no Windows, "localhost" pode ficar lento).
-# No Render, troque pela URL pública do serviço na variável ANIMAIS_URL.
+# Para usar outro endereço, defina a variável de ambiente ANIMAIS_URL.
 ANIMAIS_URL = os.environ.get("ANIMAIS_URL", "http://127.0.0.1:5002").rstrip("/")
 TIMEOUT = float(os.environ.get("TIMEOUT_SEGUNDOS", 5))  # não esperar para sempre
 TENTATIVAS = 3  # se o outro serviço não atender, tenta de novo antes de desistir

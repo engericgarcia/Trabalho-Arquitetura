@@ -77,7 +77,7 @@ class Evento(db.Model):
 
 
 def carregar_exemplos():
-    """Cadastro de exemplo para a demonstração (no Render o disco é apagado a cada reinício)."""
+    """Cadastro de exemplo para a demonstração (criado quando o banco está vazio)."""
     if Adocao.query.first():
         return
     # Ana (adotante 1) adotou o Bob (animal 5) do Abrigo Patinhas Felizes (abrigo 1)

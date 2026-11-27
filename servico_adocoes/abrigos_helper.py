@@ -6,7 +6,7 @@ import requests
 from erros import RegraDeNegocioError, ServicoIndisponivelError
 
 # Usamos 127.0.0.1 e não "localhost" (no Windows, "localhost" pode ficar lento).
-# No Render, troque pela URL pública do serviço na variável ABRIGOS_URL.
+# Para usar outro endereço, defina a variável de ambiente ABRIGOS_URL.
 ABRIGOS_URL = os.environ.get("ABRIGOS_URL", "http://127.0.0.1:5001").rstrip("/")
 TIMEOUT = float(os.environ.get("TIMEOUT_SEGUNDOS", 5))  # não esperar para sempre
 

@@ -43,7 +43,7 @@ class Animal(db.Model):
 
 
 def carregar_exemplos():
-    """Cadastro de exemplo para a demonstração (no Render o disco é apagado a cada reinício)."""
+    """Cadastro de exemplo para a demonstração (criado quando o banco está vazio)."""
     if Animal.query.first():
         return
     db.session.add_all([

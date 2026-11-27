@@ -128,7 +128,7 @@ Outras regras: o adotante precisa estar ativo e ter menos de 3 adoções; um abr
 
 | Situação | O que o sistema faz |
 |---|---|
-| Serviço chamado fora do ar ou lento | O helper usa `timeout` (5 s localmente) e **tenta de novo** até 3 vezes (espera 0,5 s e depois 1 s). Se não der, responde **503** com mensagem clara (ex.: "O serviço de Abrigos está indisponível. Tente mais tarde."). O programa não quebra. |
+| Serviço chamado fora do ar ou lento | O helper usa `timeout` (5 s) e **tenta de novo** até 3 vezes (espera 0,5 s e depois 1 s). Se não der, responde **503** com mensagem clara (ex.: "O serviço de Abrigos está indisponível. Tente mais tarde."). O programa não quebra. |
 | Falha no meio da adoção | **Compensação**: o animal volta para `disponivel` e a adoção pendente é apagada. O cancelamento também compensa (o animal volta para `adotado`). |
 | Consulta com o outro serviço fora do ar | `GET /api/animais/<id>` responde com os dados do animal, `"abrigo": null` e um `"aviso"`, em vez de falhar. |
 | Abrigos fora do ar depois da adoção | A adoção é concluída normalmente; o evento fica `pendente` na fila e é entregue quando o Abrigos volta. |
@@ -184,15 +184,14 @@ adotapet-microsservicos/
 ├── servico_adotantes/    (porta 5003)  app.py  models.py  regras.py  rotas.py  erros.py
 ├── servico_adocoes/      (porta 5004)  app.py  models.py  regras.py  rotas.py  erros.py  fila.py
 │                                       animais_helper.py  adotantes_helper.py  abrigos_helper.py
-├── thunder-client/       coleção e ambientes (Local e Render) do Thunder Client
+├── thunder-client/       coleção e ambiente (Local) do Thunder Client
 ├── scripts/testar_colecao.py           roda a coleção pelo terminal e confere os status
 ├── testes.http           os mesmos testes para a extensão REST Client
-├── render.yaml           publicação dos 4 serviços no Render
 ├── requirements.txt
 └── README.md
 ```
 
-Cada pasta de serviço tem o seu próprio `requirements.txt`, para ser publicada sozinha no Render.
+Cada pasta de serviço tem também o seu próprio `requirements.txt`. A demonstração é feita localmente, com os 4 serviços rodando na mesma máquina (seção 3).
 
 ---
 
@@ -214,7 +213,7 @@ Abra **4 terminais** no VS Code (ative o ambiente em cada um) e ligue um serviç
 | 3 | `cd servico_adotantes` e `python app.py` | `[ADOTANTES] iniciando na porta 5003...` |
 | 4 | `cd servico_adocoes` e `python app.py` | `[ADOCOES] iniciando na porta 5004...` |
 
-Na primeira execução cada serviço cria o banco na pasta `instance/` e cadastra os **dados de exemplo** (seção 6). Para recomeçar do zero: pare os serviços, apague a pasta `instance` de cada serviço e ligue de novo.
+Na primeira execução cada serviço cria o banco na pasta `instance/` e cadastra os **dados de exemplo** (seção 5). Para recomeçar do zero: pare os serviços, apague a pasta `instance` de cada serviço e ligue de novo.
 
 Para usar a IA (opcional), defina a chave antes de ligar o serviço de Animais: `export ANTHROPIC_API_KEY=...` (Linux/Mac) ou `set ANTHROPIC_API_KEY=...` (Windows).
 
@@ -237,23 +236,7 @@ Para usar a IA (opcional), defina a chave antes de ligar o serviço de Animais: 
 
 **Pelo terminal:** `python scripts/testar_colecao.py` roda a coleção inteira e mostra `OK`/`XX` para cada requisição (`--pasta Integrações` roda só as integrações).
 
-## 5. Publicação no Render
-
-Siga o Manual do Render da disciplina, criando **um Web Service por pasta** com os valores abaixo (ou use o `render.yaml` em New → Blueprint):
-
-| Serviço | Root Directory | Build Command | Start Command | Variáveis de ambiente |
-|---|---|---|---|---|
-| adotapet-abrigos | `servico_abrigos` | `pip install -r requirements.txt` | `gunicorn --timeout 120 "app:criar_app()"` | `ANIMAIS_URL` |
-| adotapet-animais | `servico_animais` | igual | igual | `ABRIGOS_URL`, `ANTHROPIC_API_KEY` (opcional) |
-| adotapet-adotantes | `servico_adotantes` | igual | igual | (nenhuma) |
-| adotapet-adocoes | `servico_adocoes` | igual | igual | `ANIMAIS_URL`, `ADOTANTES_URL`, `ABRIGOS_URL` |
-
-- Use a **URL pública** de cada serviço nas variáveis (ex.: `https://adotapet-animais.onrender.com`), sem barra no final.
-- Recomendado: `TIMEOUT_SEGUNDOS=20` nos serviços que chamam outros, porque um serviço gratuito "dormindo" demora cerca de 1 minuto para acordar.
-- O disco é temporário: a cada reinício os bancos voltam aos dados de exemplo.
-- Antes de demonstrar, acorde os 4 serviços (`GET /api/health` em cada um). Depois, ajuste as URLs em `thunder-client/thunder-environment_AdotaPet-Render.json` (ou no ambiente do Thunder Client) e rode a coleção. Pelo terminal: `python scripts/testar_colecao.py --ambiente thunder-client/thunder-environment_AdotaPet-Render.json --timeout 90`.
-
-## 6. Dados de exemplo
+## 5. Dados de exemplo
 
 | Abrigos (5001) | Animais (5002) | Adotantes (5003) |
 |---|---|---|

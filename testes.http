@@ -1,6 +1,5 @@
 # AdotaPet - testes para a extensão REST Client (VS Code), como na atividade guiada.
-# Clique em "Send Request" acima de cada teste, na ordem. Para usar no Render,
-# troque os endereços abaixo pelas URLs públicas dos serviços.
+# Clique em "Send Request" acima de cada teste, na ordem, com os 4 serviços ligados.
 
 @abrigos = http://127.0.0.1:5001
 @animais = http://127.0.0.1:5002

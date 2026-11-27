@@ -1,11 +1,10 @@
 """Roda a coleção do Thunder Client pelo terminal e confere o status de cada resposta.
 
-Útil para conferir se tudo funciona (localmente ou no Render) antes da demonstração.
+Útil para conferir se tudo funciona antes da demonstração.
 
 Uso (na raiz do projeto, com os 4 serviços ligados):
     python scripts/testar_colecao.py
     python scripts/testar_colecao.py --pasta Integrações
-    python scripts/testar_colecao.py --ambiente thunder-client/thunder-environment_AdotaPet-Render.json --timeout 90
 """
 import argparse
 import json
