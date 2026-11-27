@@ -1,0 +1,1216 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "AdotaPet - Microsserviços",
+  "collectionId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+  "dateExported": "2026-11-26T21:30:00.000Z",
+  "version": "1.2",
+  "folders": [
+    {
+      "_id": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "1 · Abrigos (5001)",
+      "containerId": "",
+      "created": "2026-11-26T21:30:00.000Z",
+      "sortNum": 10000
+    },
+    {
+      "_id": "ee400af5-4acd-5b38-ac41-b243b1338ff8",
+      "name": "2 · Animais (5002)",
+      "containerId": "",
+      "created": "2026-11-26T21:30:00.000Z",
+      "sortNum": 20000
+    },
+    {
+      "_id": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "3 · Adotantes (5003)",
+      "containerId": "",
+      "created": "2026-11-26T21:30:00.000Z",
+      "sortNum": 30000
+    },
+    {
+      "_id": "87803f23-ff15-564f-89cc-e43afd094e79",
+      "name": "4 · Adoções (5004)",
+      "containerId": "",
+      "created": "2026-11-26T21:30:00.000Z",
+      "sortNum": 40000
+    },
+    {
+      "_id": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "5 · Integrações",
+      "containerId": "",
+      "created": "2026-11-26T21:30:00.000Z",
+      "sortNum": 50000
+    }
+  ],
+  "requests": [
+    {
+      "_id": "fe74591c-e142-5a2b-820d-aef32d4bf43e",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "Health",
+      "url": "{{abrigos}}/api/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "a394376f-4c27-552f-a1c5-b63d3c6de633",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "Listar abrigos",
+      "url": "{{abrigos}}/api/abrigos",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "ec73b4c0-8a0b-5961-91a7-bd9ccfb0e85e",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "Buscar abrigo 1",
+      "url": "{{abrigos}}/api/abrigos/1",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "b6d2dd54-3f2f-5a9b-a74c-d9d3c4762794",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "Criar abrigo (id 5)",
+      "url": "{{abrigos}}/api/abrigos",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Abrigo Vida Animal\",\n  \"cidade\": \"Urussanga\",\n  \"telefone\": \"(48) 3465-5000\",\n  \"capacidade\": 10\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "8ed03267-c5f3-5aa0-8c87-d66f9361ec9e",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "Editar abrigo 5",
+      "url": "{{abrigos}}/api/abrigos/5",
+      "method": "PUT",
+      "sortNum": 50000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"capacidade\": 12\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ab9f2a67-0b37-55a3-a183-9be3ab39cfda",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "Inativar abrigo 5",
+      "url": "{{abrigos}}/api/abrigos/5/inativar",
+      "method": "PATCH",
+      "sortNum": 60000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "a15bac77-3449-537a-80a4-8f9e3b048c1b",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "6772fdf8-a2a4-507c-b657-d887442376b4",
+      "name": "Criar abrigo sem cidade (regra -> 400)",
+      "url": "{{abrigos}}/api/abrigos",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Sem cidade\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "cf05e1be-1491-59b3-857b-78235cf38df6",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "ee400af5-4acd-5b38-ac41-b243b1338ff8",
+      "name": "Health",
+      "url": "{{animais}}/api/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "26006487-d654-5b50-b2ea-a08747c5d958",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "ee400af5-4acd-5b38-ac41-b243b1338ff8",
+      "name": "Listar animais",
+      "url": "{{animais}}/api/animais",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "84dcb080-3180-5f0d-9081-1fec53a34acc",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "ee400af5-4acd-5b38-ac41-b243b1338ff8",
+      "name": "Listar só os disponíveis",
+      "url": "{{animais}}/api/animais?status=disponivel",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "83588af2-d90c-5b8d-82b1-f3e3b139ed0d",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "ee400af5-4acd-5b38-ac41-b243b1338ff8",
+      "name": "Criar animal no abrigo 2 (id 8)",
+      "url": "{{animais}}/api/animais",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Biscoito\",\n  \"especie\": \"cachorro\",\n  \"raca\": \"SRD\",\n  \"sexo\": \"M\",\n  \"idade_meses\": 8,\n  \"porte\": \"P\",\n  \"castrado\": false,\n  \"vacinado\": true,\n  \"abrigo_id\": 2,\n  \"descricao\": \"Filhote agitado e muito amoroso.\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "526bbe50-7b4f-5429-ad83-f22d4498f527",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "ee400af5-4acd-5b38-ac41-b243b1338ff8",
+      "name": "Editar animal 8",
+      "url": "{{animais}}/api/animais/8",
+      "method": "PUT",
+      "sortNum": 50000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"castrado\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "47fef320-40ec-5a93-bd92-cf53b15f07a9",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "ee400af5-4acd-5b38-ac41-b243b1338ff8",
+      "name": "Remover animal 8",
+      "url": "{{animais}}/api/animais/8",
+      "method": "DELETE",
+      "sortNum": 60000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "9c497865-331b-528e-8f50-2e5356283bb2",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "Health",
+      "url": "{{adotantes}}/api/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "ead20a64-0861-5086-b3dc-c0ba9a6df6b8",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "Listar adotantes",
+      "url": "{{adotantes}}/api/adotantes",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "779b1153-c86a-5608-aa55-828996e3e265",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "Buscar adotante 1",
+      "url": "{{adotantes}}/api/adotantes/1",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "faf55064-4d56-5f5e-90e0-dd6111aa4b81",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "Criar adotante (id 4)",
+      "url": "{{adotantes}}/api/adotantes",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Daniela Costa\",\n  \"email\": \"daniela.costa@example.com\",\n  \"telefone\": \"(48) 99999-0004\",\n  \"cidade\": \"Criciúma\",\n  \"tipo_moradia\": \"apartamento\",\n  \"tem_quintal\": false,\n  \"outros_pets\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "215375aa-033b-52cc-a8b7-1a8d2c2e2b6c",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "Editar adotante 4",
+      "url": "{{adotantes}}/api/adotantes/4",
+      "method": "PUT",
+      "sortNum": 50000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"tipo_moradia\": \"casa\",\n  \"tem_quintal\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "f6a38ae5-8a98-5cd5-9dd6-f6c69726783b",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "Inativar adotante 4",
+      "url": "{{adotantes}}/api/adotantes/4/inativar",
+      "method": "PATCH",
+      "sortNum": 60000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "204"
+        }
+      ]
+    },
+    {
+      "_id": "f2a1f0d2-2701-5f3c-9988-a4040521663e",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "c4c690fd-0cd7-5501-b28d-726482a6171e",
+      "name": "Criar com e-mail repetido (regra -> 400)",
+      "url": "{{adotantes}}/api/adotantes",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Outra Ana\",\n  \"email\": \"ana.souza@example.com\",\n  \"tipo_moradia\": \"casa\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "2e667142-b57e-5041-9c60-c34d1bfefb76",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "87803f23-ff15-564f-89cc-e43afd094e79",
+      "name": "Health",
+      "url": "{{adocoes}}/api/health",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "aaafc7d4-1791-5105-af4f-c2a77203f177",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "87803f23-ff15-564f-89cc-e43afd094e79",
+      "name": "Listar adoções",
+      "url": "{{adocoes}}/api/adocoes",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "3388c0de-3ffd-5f51-ba41-db3224fe773e",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "87803f23-ff15-564f-89cc-e43afd094e79",
+      "name": "Buscar adoção 1 (traz animal e adotante)",
+      "url": "{{adocoes}}/api/adocoes/1",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "cea54754-e06e-57a8-90c1-133e545ce1c6",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "87803f23-ff15-564f-89cc-e43afd094e79",
+      "name": "Ver a fila de eventos",
+      "url": "{{adocoes}}/api/eventos",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "c0302471-1a51-59ef-9c21-16e59876a533",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "01 · Busca 1 (Animais -> Abrigos) · consultar animal traz o abrigo",
+      "url": "{{animais}}/api/animais/1",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "37c09786-0344-508e-8949-28e78b946209",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "02 · Busca 1 · cadastrar animal em abrigo INATIVO (400)",
+      "url": "{{animais}}/api/animais",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Nina\",\n  \"especie\": \"gato\",\n  \"sexo\": \"F\",\n  \"idade_meses\": 6,\n  \"porte\": \"P\",\n  \"abrigo_id\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "17689b06-f1c5-55ae-b343-82e2b9169ac5",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "03 · Busca 1 · cadastrar animal em abrigo LOTADO (400)",
+      "url": "{{animais}}/api/animais",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Nina\",\n  \"especie\": \"gato\",\n  \"sexo\": \"F\",\n  \"idade_meses\": 6,\n  \"porte\": \"P\",\n  \"abrigo_id\": 4\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "abab82ba-c667-5c5a-bdc7-32eb4e5d8a14",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "04 · Busca 1 · cadastrar animal em abrigo válido (201)",
+      "url": "{{animais}}/api/animais",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nome\": \"Nina\",\n  \"especie\": \"gato\",\n  \"sexo\": \"F\",\n  \"idade_meses\": 6,\n  \"porte\": \"P\",\n  \"castrado\": false,\n  \"vacinado\": true,\n  \"abrigo_id\": 2,\n  \"descricao\": \"Filhote brincalhona.\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "4ae3bede-38a1-511f-b19b-c64246313e7a",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "05 · Busca (Abrigos -> Animais) · abrigo 1 com seus animais",
+      "url": "{{abrigos}}/api/abrigos/1/animais",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "3aa78b52-466f-53a4-b1ac-855b8c5168fd",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "06 · Busca 2 (Adoções -> Adotantes e Animais) · simular compatibilidade Thor x Bruno",
+      "url": "{{adocoes}}/api/adocoes/compatibilidade",
+      "method": "POST",
+      "sortNum": 60000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"animal_id\": 1,\n  \"adotante_id\": 2\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c2e0682c-29f6-5c67-bb28-a40124ba5dde",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "07 · Busca 2 · adotante INATIVO tenta adotar (400)",
+      "url": "{{adocoes}}/api/adocoes",
+      "method": "POST",
+      "sortNum": 70000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"animal_id\": 1,\n  \"adotante_id\": 3\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "83b9b9f2-4828-5d78-9c86-8d76eb098938",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "08 · Busca 2 · animal JÁ ADOTADO (400)",
+      "url": "{{adocoes}}/api/adocoes",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"animal_id\": 5,\n  \"adotante_id\": 2\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "efba2efb-91cb-53b8-965b-6c29cd669652",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "09 · Busca 2 · cão grande em apartamento: incompatível (400)",
+      "url": "{{adocoes}}/api/adocoes",
+      "method": "POST",
+      "sortNum": 90000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"animal_id\": 1,\n  \"adotante_id\": 2\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "bdc24a6e-478f-5c9c-bdb4-6e380b6ae5b8",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "10 · ALTERAÇÃO · Ana adota o Thor (Adoções altera Animais e Adotantes)",
+      "url": "{{adocoes}}/api/adocoes",
+      "method": "POST",
+      "sortNum": 100000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"animal_id\": 1,\n  \"adotante_id\": 1,\n  \"observacao\": \"Visitou o abrigo duas vezes\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "4f85ddb3-c390-5a98-9f33-2f874213dd03",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "11 · Conferir · Thor agora está 'adotado' (Animais)",
+      "url": "{{animais}}/api/animais/1",
+      "method": "GET",
+      "sortNum": 110000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "c6686929-644d-5aa6-a9fd-cf436f4db5f4",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "12 · Conferir · histórico da Ana (Adotantes)",
+      "url": "{{adotantes}}/api/adotantes/1/historico",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "a35ad5de-58f8-5ac7-bf8b-d37e8abee349",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "13 · Assíncrono · entregar a fila agora (opcional)",
+      "url": "{{adocoes}}/api/eventos/processar",
+      "method": "POST",
+      "sortNum": 130000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "2c3d9bb0-1186-54a7-924e-e21e55809265",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "14 · Assíncrono · fila de eventos (status 'entregue')",
+      "url": "{{adocoes}}/api/eventos",
+      "method": "GET",
+      "sortNum": 140000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "9cbdb60e-2a02-5327-bf55-69d85fcd1eae",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "15 · Assíncrono · abrigo 1 com total_adocoes atualizado",
+      "url": "{{abrigos}}/api/abrigos/1",
+      "method": "GET",
+      "sortNum": 150000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "317c83d3-c522-5a45-b5c0-b5fe79a681da",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "16 · Assíncrono · eventos recebidos pelo Abrigos",
+      "url": "{{abrigos}}/api/eventos",
+      "method": "GET",
+      "sortNum": 160000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "ff632757-648a-5706-ad58-c72d2e207c23",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "17 · Falha · LIGAR falha simulada no Adotantes",
+      "url": "{{adotantes}}/api/simulacao/falha",
+      "method": "PUT",
+      "sortNum": 170000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"ativa\": true\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "3378e1b2-37ff-58d6-a7bc-d559782db4e2",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "18 · Falha · Bruno adota a Mel: tenta 3x e COMPENSA (503)",
+      "url": "{{adocoes}}/api/adocoes",
+      "method": "POST",
+      "sortNum": 180000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "503"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"animal_id\": 2,\n  \"adotante_id\": 2\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ac255d40-1718-575f-83cb-4994307ebc21",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "19 · Falha · Mel continua 'disponivel' (compensação funcionou)",
+      "url": "{{animais}}/api/animais/2",
+      "method": "GET",
+      "sortNum": 190000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "4009ae80-fa12-53b2-bc5d-c79ca62ab967",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "20 · Falha · DESLIGAR falha simulada",
+      "url": "{{adotantes}}/api/simulacao/falha",
+      "method": "PUT",
+      "sortNum": 200000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"ativa\": false\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "a522b14e-2760-55ea-a00b-3cc7177443c7",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "21 · Falha · Bruno adota a Mel de novo (agora 201)",
+      "url": "{{adocoes}}/api/adocoes",
+      "method": "POST",
+      "sortNum": 210000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"animal_id\": 2,\n  \"adotante_id\": 2\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "85742b5c-cc87-56a5-b114-8fedb965d2fd",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "22 · Cancelamento · cancelar a adoção 3 (Mel volta a ficar disponível)",
+      "url": "{{adocoes}}/api/adocoes/3/cancelar",
+      "method": "PATCH",
+      "sortNum": 220000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"motivo\": \"Família vai se mudar\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "0cfe8981-1b2d-54c8-9a9a-8f1f29733734",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "23 · Conferir · adoção 2 com dados do animal e do adotante",
+      "url": "{{adocoes}}/api/adocoes/2",
+      "method": "GET",
+      "sortNum": 230000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "1e6d27e5-cd9c-53b8-8ea3-162388163cc5",
+      "colId": "64cfec4a-765c-53c5-b944-a2155f7b2a17",
+      "containerId": "4f56f155-d650-5b5f-89d1-f793a072d03d",
+      "name": "24 · IA · anúncio de adoção da Paçoca (Claude ou texto-modelo)",
+      "url": "{{animais}}/api/animais/3/anuncio",
+      "method": "GET",
+      "sortNum": 240000,
+      "created": "2026-11-26T21:30:00.000Z",
+      "modified": "2026-11-26T21:30:00.000Z",
+      "headers": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    }
+  ]
+}

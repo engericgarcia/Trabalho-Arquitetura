@@ -1,0 +1,240 @@
+# AdotaPet - testes para a extensão REST Client (VS Code), como na atividade guiada.
+# Clique em "Send Request" acima de cada teste, na ordem. Para usar no Render,
+# troque os endereços abaixo pelas URLs públicas dos serviços.
+
+@abrigos = http://127.0.0.1:5001
+@animais = http://127.0.0.1:5002
+@adotantes = http://127.0.0.1:5003
+@adocoes = http://127.0.0.1:5004
+
+
+# ======================================================================
+# 1 · Abrigos (5001)
+# ======================================================================
+
+### Health  (espera 200)
+GET {{abrigos}}/api/health
+
+### Listar abrigos  (espera 200)
+GET {{abrigos}}/api/abrigos
+
+### Buscar abrigo 1  (espera 200)
+GET {{abrigos}}/api/abrigos/1
+
+### Criar abrigo (id 5)  (espera 201)
+POST {{abrigos}}/api/abrigos
+Content-Type: application/json
+
+{"nome": "Abrigo Vida Animal", "cidade": "Urussanga", "telefone": "(48) 3465-5000", "capacidade": 10}
+
+### Editar abrigo 5  (espera 200)
+PUT {{abrigos}}/api/abrigos/5
+Content-Type: application/json
+
+{"capacidade": 12}
+
+### Inativar abrigo 5  (espera 204)
+PATCH {{abrigos}}/api/abrigos/5/inativar
+
+### Criar abrigo sem cidade (regra -> 400)  (espera 400)
+POST {{abrigos}}/api/abrigos
+Content-Type: application/json
+
+{"nome": "Sem cidade"}
+
+
+# ======================================================================
+# 2 · Animais (5002)
+# ======================================================================
+
+### Health  (espera 200)
+GET {{animais}}/api/health
+
+### Listar animais  (espera 200)
+GET {{animais}}/api/animais
+
+### Listar só os disponíveis  (espera 200)
+GET {{animais}}/api/animais?status=disponivel
+
+### Criar animal no abrigo 2 (id 8)  (espera 201)
+POST {{animais}}/api/animais
+Content-Type: application/json
+
+{"nome": "Biscoito", "especie": "cachorro", "raca": "SRD", "sexo": "M", "idade_meses": 8, "porte": "P", "castrado": false, "vacinado": true, "abrigo_id": 2, "descricao": "Filhote agitado e muito amoroso."}
+
+### Editar animal 8  (espera 200)
+PUT {{animais}}/api/animais/8
+Content-Type: application/json
+
+{"castrado": true}
+
+### Remover animal 8  (espera 204)
+DELETE {{animais}}/api/animais/8
+
+
+# ======================================================================
+# 3 · Adotantes (5003)
+# ======================================================================
+
+### Health  (espera 200)
+GET {{adotantes}}/api/health
+
+### Listar adotantes  (espera 200)
+GET {{adotantes}}/api/adotantes
+
+### Buscar adotante 1  (espera 200)
+GET {{adotantes}}/api/adotantes/1
+
+### Criar adotante (id 4)  (espera 201)
+POST {{adotantes}}/api/adotantes
+Content-Type: application/json
+
+{"nome": "Daniela Costa", "email": "daniela.costa@example.com", "telefone": "(48) 99999-0004", "cidade": "Criciúma", "tipo_moradia": "apartamento", "tem_quintal": false, "outros_pets": true}
+
+### Editar adotante 4  (espera 200)
+PUT {{adotantes}}/api/adotantes/4
+Content-Type: application/json
+
+{"tipo_moradia": "casa", "tem_quintal": true}
+
+### Inativar adotante 4  (espera 204)
+PATCH {{adotantes}}/api/adotantes/4/inativar
+
+### Criar com e-mail repetido (regra -> 400)  (espera 400)
+POST {{adotantes}}/api/adotantes
+Content-Type: application/json
+
+{"nome": "Outra Ana", "email": "ana.souza@example.com", "tipo_moradia": "casa"}
+
+
+# ======================================================================
+# 4 · Adoções (5004)
+# ======================================================================
+
+### Health  (espera 200)
+GET {{adocoes}}/api/health
+
+### Listar adoções  (espera 200)
+GET {{adocoes}}/api/adocoes
+
+### Buscar adoção 1 (traz animal e adotante)  (espera 200)
+GET {{adocoes}}/api/adocoes/1
+
+### Ver a fila de eventos  (espera 200)
+GET {{adocoes}}/api/eventos
+
+
+# ======================================================================
+# 5 · Integrações
+# ======================================================================
+
+### 01 · Busca 1 (Animais -> Abrigos) · consultar animal traz o abrigo  (espera 200)
+GET {{animais}}/api/animais/1
+
+### 02 · Busca 1 · cadastrar animal em abrigo INATIVO (400)  (espera 400)
+POST {{animais}}/api/animais
+Content-Type: application/json
+
+{"nome": "Nina", "especie": "gato", "sexo": "F", "idade_meses": 6, "porte": "P", "abrigo_id": 3}
+
+### 03 · Busca 1 · cadastrar animal em abrigo LOTADO (400)  (espera 400)
+POST {{animais}}/api/animais
+Content-Type: application/json
+
+{"nome": "Nina", "especie": "gato", "sexo": "F", "idade_meses": 6, "porte": "P", "abrigo_id": 4}
+
+### 04 · Busca 1 · cadastrar animal em abrigo válido (201)  (espera 201)
+POST {{animais}}/api/animais
+Content-Type: application/json
+
+{"nome": "Nina", "especie": "gato", "sexo": "F", "idade_meses": 6, "porte": "P", "castrado": false, "vacinado": true, "abrigo_id": 2, "descricao": "Filhote brincalhona."}
+
+### 05 · Busca (Abrigos -> Animais) · abrigo 1 com seus animais  (espera 200)
+GET {{abrigos}}/api/abrigos/1/animais
+
+### 06 · Busca 2 (Adoções -> Adotantes e Animais) · simular compatibilidade Thor x Bruno  (espera 200)
+POST {{adocoes}}/api/adocoes/compatibilidade
+Content-Type: application/json
+
+{"animal_id": 1, "adotante_id": 2}
+
+### 07 · Busca 2 · adotante INATIVO tenta adotar (400)  (espera 400)
+POST {{adocoes}}/api/adocoes
+Content-Type: application/json
+
+{"animal_id": 1, "adotante_id": 3}
+
+### 08 · Busca 2 · animal JÁ ADOTADO (400)  (espera 400)
+POST {{adocoes}}/api/adocoes
+Content-Type: application/json
+
+{"animal_id": 5, "adotante_id": 2}
+
+### 09 · Busca 2 · cão grande em apartamento: incompatível (400)  (espera 400)
+POST {{adocoes}}/api/adocoes
+Content-Type: application/json
+
+{"animal_id": 1, "adotante_id": 2}
+
+### 10 · ALTERAÇÃO · Ana adota o Thor (Adoções altera Animais e Adotantes)  (espera 201)
+POST {{adocoes}}/api/adocoes
+Content-Type: application/json
+
+{"animal_id": 1, "adotante_id": 1, "observacao": "Visitou o abrigo duas vezes"}
+
+### 11 · Conferir · Thor agora está 'adotado' (Animais)  (espera 200)
+GET {{animais}}/api/animais/1
+
+### 12 · Conferir · histórico da Ana (Adotantes)  (espera 200)
+GET {{adotantes}}/api/adotantes/1/historico
+
+### 13 · Assíncrono · entregar a fila agora (opcional)  (espera 200)
+POST {{adocoes}}/api/eventos/processar
+
+### 14 · Assíncrono · fila de eventos (status 'entregue')  (espera 200)
+GET {{adocoes}}/api/eventos
+
+### 15 · Assíncrono · abrigo 1 com total_adocoes atualizado  (espera 200)
+GET {{abrigos}}/api/abrigos/1
+
+### 16 · Assíncrono · eventos recebidos pelo Abrigos  (espera 200)
+GET {{abrigos}}/api/eventos
+
+### 17 · Falha · LIGAR falha simulada no Adotantes  (espera 200)
+PUT {{adotantes}}/api/simulacao/falha
+Content-Type: application/json
+
+{"ativa": true}
+
+### 18 · Falha · Bruno adota a Mel: tenta 3x e COMPENSA (503)  (espera 503)
+POST {{adocoes}}/api/adocoes
+Content-Type: application/json
+
+{"animal_id": 2, "adotante_id": 2}
+
+### 19 · Falha · Mel continua 'disponivel' (compensação funcionou)  (espera 200)
+GET {{animais}}/api/animais/2
+
+### 20 · Falha · DESLIGAR falha simulada  (espera 200)
+PUT {{adotantes}}/api/simulacao/falha
+Content-Type: application/json
+
+{"ativa": false}
+
+### 21 · Falha · Bruno adota a Mel de novo (agora 201)  (espera 201)
+POST {{adocoes}}/api/adocoes
+Content-Type: application/json
+
+{"animal_id": 2, "adotante_id": 2}
+
+### 22 · Cancelamento · cancelar a adoção 3 (Mel volta a ficar disponível)  (espera 200)
+PATCH {{adocoes}}/api/adocoes/3/cancelar
+Content-Type: application/json
+
+{"motivo": "Família vai se mudar"}
+
+### 23 · Conferir · adoção 2 com dados do animal e do adotante  (espera 200)
+GET {{adocoes}}/api/adocoes/2
+
+### 24 · IA · anúncio de adoção da Paçoca (Claude ou texto-modelo)  (espera 200)
+GET {{animais}}/api/animais/3/anuncio

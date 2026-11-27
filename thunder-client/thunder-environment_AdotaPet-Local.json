@@ -1,0 +1,25 @@
+{
+  "clientName": "Thunder Client",
+  "environmentName": "AdotaPet Local",
+  "dateExported": "2026-11-26T21:30:00.000Z",
+  "version": "1.1",
+  "folder": "",
+  "variables": [
+    {
+      "name": "abrigos",
+      "value": "http://127.0.0.1:5001"
+    },
+    {
+      "name": "animais",
+      "value": "http://127.0.0.1:5002"
+    },
+    {
+      "name": "adotantes",
+      "value": "http://127.0.0.1:5003"
+    },
+    {
+      "name": "adocoes",
+      "value": "http://127.0.0.1:5004"
+    }
+  ]
+}

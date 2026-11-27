@@ -1,0 +1,63 @@
+# Blueprint do Render (opcional): cria os 4 serviços de uma vez (New > Blueprint).
+# Também dá para criar cada serviço à mão (New > Web Service) com os mesmos valores.
+#
+# Depois do primeiro deploy, preencha as variáveis *_URL com a URL PÚBLICA de cada
+# serviço (ex.: https://adotapet-animais.onrender.com). No plano gratuito os
+# serviços não conversam pela rede privada.
+services:
+  - type: web
+    name: adotapet-abrigos
+    runtime: python
+    plan: free
+    rootDir: servico_abrigos
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --timeout 120 "app:criar_app()"
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANIMAIS_URL
+        sync: false
+      - key: TIMEOUT_SEGUNDOS
+        value: "20"
+
+  - type: web
+    name: adotapet-animais
+    runtime: python
+    plan: free
+    rootDir: servico_animais
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --timeout 120 "app:criar_app()"
+    healthCheckPath: /api/health
+    envVars:
+      - key: ABRIGOS_URL
+        sync: false
+      - key: TIMEOUT_SEGUNDOS
+        value: "20"
+      - key: ANTHROPIC_API_KEY # opcional: sem ela o anúncio usa o texto-modelo
+        sync: false
+
+  - type: web
+    name: adotapet-adotantes
+    runtime: python
+    plan: free
+    rootDir: servico_adotantes
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --timeout 120 "app:criar_app()"
+    healthCheckPath: /api/health
+
+  - type: web
+    name: adotapet-adocoes
+    runtime: python
+    plan: free
+    rootDir: servico_adocoes
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --timeout 120 "app:criar_app()"
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANIMAIS_URL
+        sync: false
+      - key: ADOTANTES_URL
+        sync: false
+      - key: ABRIGOS_URL
+        sync: false
+      - key: TIMEOUT_SEGUNDOS
+        value: "20"

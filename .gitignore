@@ -1,0 +1,17 @@
+# ambiente virtual
+.venv/
+venv/
+
+# bancos SQLite (cada serviço cria o seu na pasta instance/)
+instance/
+*.db
+
+# Python
+__pycache__/
+*.pyc
+
+# segredos
+.env
+
+# sistema
+.DS_Store
