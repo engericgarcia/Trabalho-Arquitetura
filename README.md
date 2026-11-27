@@ -7,10 +7,10 @@ Back-end com **Python, Flask, Flask-SQLAlchemy (SQLite), API REST com JSON e req
 
 | Integrante | Serviço sob responsabilidade |
 |---|---|
-| _nome do integrante 1_ | `servico_abrigos` (5001) |
-| _nome do integrante 2_ | `servico_animais` (5002) |
-| _nome do integrante 3_ | `servico_adotantes` (5003) |
-| _nome do integrante 4_ | `servico_adocoes` (5004) |
+| Eric de Carvalho Garcia | `servico_abrigos` (5001) |
+| Artur Bristot Rocha | `servico_animais` (5002) |
+| Henrique dos Santos Pereira | `servico_adotantes` (5003) |
+| Carlos Zeferino | `servico_adocoes` (5004) |
 
 ---
 
